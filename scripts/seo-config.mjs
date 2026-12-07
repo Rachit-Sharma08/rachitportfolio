@@ -236,9 +236,9 @@ export const PAGES = {
   // the same one the resume and About already make — no invented service, no
   // ranking promise.
   '/digital-marketer-kaithal': {
-    title: 'Digital Marketer in Kaithal | Rachit Sharma',
+    title: 'Digital Marketer in Kaithal, Haryana | Rachit Sharma',
     description:
-      'Need a digital marketer in Kaithal? Rachit Sharma works with Google and Meta ads, SEO, AEO and GEO, and builds fast websites. Based in Kaithal, Haryana.',
+      'Digital marketer in Kaithal, Haryana. Rachit Sharma runs Google Ads and Meta Ads, does SEO and builds fast, WhatsApp-ready websites for local businesses.',
   },
 }
 

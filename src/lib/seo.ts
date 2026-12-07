@@ -24,7 +24,7 @@ export const PAGE_TITLES: Record<string, string> = {
   '/': 'Rachit Sharma — Digital Marketer in Kaithal, Haryana',
   '/resume': 'Resume | Rachit Sharma, Digital Marketer',
   '/blog': 'Digital Marketing, SEO and AI Blog | Rachit Sharma',
-  '/digital-marketer-kaithal': 'Digital Marketer in Kaithal | Rachit Sharma',
+  '/digital-marketer-kaithal': 'Digital Marketer in Kaithal, Haryana | Rachit Sharma',
   '*': 'Rachit Sharma — Page Not Found',
 }
 
@@ -43,7 +43,7 @@ export const PAGE_DESCRIPTIONS: Record<string, string> = {
   '/blog':
     'Notes on digital marketing, AI tooling, SEO and building with AI from Rachit Sharma — a digital marketer, learning in public.',
   '/digital-marketer-kaithal':
-    'Need a digital marketer in Kaithal? Rachit Sharma works with Google and Meta ads, SEO, AEO and GEO, and builds fast websites. Based in Kaithal, Haryana.',
+    'Digital marketer in Kaithal, Haryana. Rachit Sharma runs Google Ads and Meta Ads, does SEO and builds fast, WhatsApp-ready websites for local businesses.',
   '*': "That page doesn't exist. It may have been a journal post that is no longer published — everything currently published is on the Journal page.",
 }
 
