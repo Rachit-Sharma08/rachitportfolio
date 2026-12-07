@@ -117,7 +117,7 @@ export const HERO_SRCSET = {
 }
 
 export const HERO_INTRO =
-  'Blending digital marketing strategy with AI tools to build brands, campaigns, and creative projects that actually connect.'
+  'Digital marketer in Kaithal, Haryana, blending digital marketing strategy with AI tools to build brands, campaigns, and creative projects that actually connect.'
 
 export const NAV_LINKS = [
   { label: 'Home', target: 'home' },
@@ -371,7 +371,7 @@ export interface Stat {
 }
 
 export const STATS: Stat[] = [
-  { value: '1', label: 'Portfolio Site Built' },
-  { value: '2+', label: 'Projects Shipped' },
-  { value: '100%', label: 'Committed to Learning' },
+  { value: '6+', label: 'Projects Built' },
+  { value: '25+', label: 'AI Tools Used' },
+  { value: '10+', label: 'Articles Published' },
 ]

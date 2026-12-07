@@ -303,7 +303,7 @@ check(
   homePerson?.sameAs,
   [SOCIALS.github, SOCIALS.linkedin, SOCIALS.instagram, SOCIALS.devto],
 )
-check('home meta description leads with the definition', metaContent(homeHead, 'name', 'description')?.startsWith(DEFINITION), true)
+check('home meta description matches the home route config', metaContent(homeHead, 'name', 'description'), escapeAttr(PAGES['/'].description))
 check('llms summary is the definition, not a second wording', HOME_DESCRIPTION.startsWith(DEFINITION), true)
 check('home page itself states the definition', home.includes(DEFINITION), true)
 
@@ -742,7 +742,7 @@ const heroTsx = await readFile(path.join(process.cwd(), 'src', 'components', 'He
 
 check('the visible definition is DEFINITION, not a retyped copy', dataTs.includes(DEFINITION), true)
 check('About renders DEFINITION itself', aboutTsx.includes('{DEFINITION}'), true)
-check('index.html states the home description the build writes', indexHtml.includes(HOME_DESCRIPTION), true)
+check('index.html states the home description the build writes', indexHtml.includes(PAGES['/'].description), true)
 check(
   'the footer states the base location',
   (await readFile(path.join(process.cwd(), 'src', 'components', 'Footer.tsx'), 'utf8')).includes(

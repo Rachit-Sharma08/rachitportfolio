@@ -21,7 +21,7 @@
 export const SITE_NAME = 'Rachit Sharma — Digital Marketer'
 
 export const PAGE_TITLES: Record<string, string> = {
-  '/': 'Rachit Sharma — Digital Marketer & AI Builder, Kaithal',
+  '/': 'Rachit Sharma — Digital Marketer in Kaithal, Haryana',
   '/resume': 'Resume | Rachit Sharma, Digital Marketer',
   '/blog': 'Digital Marketing, SEO and AI Blog | Rachit Sharma',
   '/digital-marketer-kaithal': 'Digital Marketer in Kaithal | Rachit Sharma',
@@ -37,7 +37,7 @@ export const PAGE_TITLES: Record<string, string> = {
  * One table, asserted against the build by `npm run verify`.
  */
 export const PAGE_DESCRIPTIONS: Record<string, string> = {
-  '/': 'Rachit Sharma is a digital marketer from Kaithal, Haryana, India who uses AI tools to build brands, campaigns and creative projects. See his work.',
+  '/': 'Rachit Sharma is a digital marketer in Kaithal, Haryana. Google Ads, Meta Ads, SEO and AI-built websites for local businesses. See real projects.',
   '/resume':
     "Rachit Sharma's resume — a digital marketer pairing campaign strategy with 25+ AI tools. Education, skills and projects.",
   '/blog':

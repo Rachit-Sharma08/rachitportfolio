@@ -218,8 +218,9 @@ export const RESUME_MODIFIED = '2026-10-10'
  */
 export const PAGES = {
   '/': {
-    title: 'Rachit Sharma — Digital Marketer & AI Builder, Kaithal',
-    description: HOME_DESCRIPTION,
+    title: 'Rachit Sharma — Digital Marketer in Kaithal, Haryana',
+    description:
+      'Rachit Sharma is a digital marketer in Kaithal, Haryana. Google Ads, Meta Ads, SEO and AI-built websites for local businesses. See real projects.',
   },
   '/resume': {
     title: 'Resume | Rachit Sharma, Digital Marketer',
