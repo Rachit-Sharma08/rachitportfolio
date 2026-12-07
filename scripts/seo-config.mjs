@@ -32,6 +32,15 @@ export const CONTACT_EMAIL = 'rachitsharma9990888@gmail.com'
 export const GA_MEASUREMENT_ID = 'G-WT9RGFT421'
 
 /**
+ * Google Tag Manager container ID. Public by design — same reasoning as the
+ * GA4 measurement ID: it identifies a container, grants no access, belongs in
+ * code not an env var. Kept here so one string drives both the tag and the
+ * verifier. The container is intentionally empty until the user configures
+ * tags in GTM, so shipping the loader adds zero tracking today.
+ */
+export const GTM_CONTAINER_ID = 'GTM-TJLWGC9Q'
+
+/**
  * The host this site is served from in production. Taken from SITE_URL rather
  * than hardcoded, so it moves if the site is ever served from a custom domain.
  */
@@ -218,7 +227,7 @@ export const PAGES = {
       "Rachit Sharma's resume — a digital marketer pairing campaign strategy with 25+ AI tools. Education, skills and projects.",
   },
   '/blog': {
-    title: 'Blog | Rachit Sharma',
+    title: 'Digital Marketing, SEO and AI Blog | Rachit Sharma',
     description: BLOG_DESCRIPTION,
   },
   // The local page. It answers one search intent the home page only mentions in

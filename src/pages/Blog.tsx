@@ -25,7 +25,7 @@ export default function Blog() {
           <SectionHeader
             as="h1"
             eyebrow="Journal"
-            segments={[{ text: 'All ' }, { text: 'writing', italic: true }]}
+            segments={[{ text: 'Marketing, SEO & ' }, { text: 'AI notes', italic: true }]}
             subtext="Notes from my digital marketing and AI work, plus what I learn building things."
             id="blog-heading"
             action={

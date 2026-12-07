@@ -10,6 +10,7 @@ interface JournalProps {
 
 export default function Journal({ action }: JournalProps) {
   const { posts } = useSiteContent()
+  const recentPosts = posts.slice(0, 4)
 
   return (
     <section id="journal" className="section bg-bg" aria-labelledby="journal-heading">
@@ -36,7 +37,7 @@ export default function Journal({ action }: JournalProps) {
         </Reveal>
 
         <RevealGroup className="flex flex-col gap-4" stagger={0.08}>
-          {posts.map((post) => {
+          {recentPosts.map((post) => {
             // A row only becomes a link once it has a real slug to link to, which
             // is the case for every database row and never for the static
             // fallback — so the section is never a dead-end before Supabase is

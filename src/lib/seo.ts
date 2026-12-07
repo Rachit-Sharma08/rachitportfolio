@@ -23,7 +23,7 @@ export const SITE_NAME = 'Rachit Sharma — Digital Marketer'
 export const PAGE_TITLES: Record<string, string> = {
   '/': 'Rachit Sharma — Digital Marketer & AI Builder, Kaithal',
   '/resume': 'Resume | Rachit Sharma, Digital Marketer',
-  '/blog': 'Blog | Rachit Sharma',
+  '/blog': 'Digital Marketing, SEO and AI Blog | Rachit Sharma',
   '/digital-marketer-kaithal': 'Digital Marketer in Kaithal | Rachit Sharma',
   '*': 'Rachit Sharma — Page Not Found',
 }

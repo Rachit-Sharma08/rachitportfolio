@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { useLocation } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import Hero from '../components/Hero'
 import SelectedWork from '../components/SelectedWork'
 import Journal from '../components/Journal'
@@ -10,7 +10,6 @@ import Stats from '../components/Stats'
 import EnquiryForm from '../components/EnquiryForm'
 import Contact from '../components/Contact'
 import Magnetic from '../components/Magnetic'
-import { SOCIALS } from '../data'
 import { scrollToSection, scrollToTop, queueScroll } from '../lib/lenis'
 
 export default function Landing() {
@@ -57,15 +56,14 @@ export default function Landing() {
       <Vision />
       <Journal
         action={
-          <Magnetic className="hidden md:inline-block">
-            <a
-              href={SOCIALS.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="pill border-gradient-ring inline-flex px-6 py-3 text-sm"
+          <Magnetic className="inline-block">
+            <Link
+              to="/blog"
+              data-no-intercept
+              className="pill border-gradient-ring nav-hit inline-flex px-6 py-3 text-sm"
             >
-              View all ↗
-            </a>
+              View all posts ↗
+            </Link>
           </Magnetic>
         }
       />

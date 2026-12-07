@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import type { MouseEvent } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
-import { ArrowLeft } from 'lucide-react'
+import { ArrowLeft, ArrowUpRight } from 'lucide-react'
 import RichText from '../components/RichText'
 import { Reveal } from '../components/Reveal'
 import NotFound from './NotFound'
@@ -85,6 +85,14 @@ export default function BlogPost() {
     ? formatDate(post.updatedAt)
     : ''
   const minutes = Math.max(1, Math.round(post.content.trim().split(/\s+/).length / 220))
+  const relatedPosts = posts
+    .filter((entry) => entry.slug && entry.slug !== post.slug)
+    .sort((a, b) => {
+      const aMatch = a.category && post.category && a.category === post.category ? 1 : 0
+      const bMatch = b.category && post.category && b.category === post.category ? 1 : 0
+      return bMatch - aMatch
+    })
+    .slice(0, 3)
 
   /**
    * Byline → About, over to the homepage rather than jumping by hash.
@@ -186,8 +194,47 @@ export default function BlogPost() {
             </div>
           </Reveal>
 
+          {relatedPosts.length > 0 ? (
+            <Reveal>
+              <section
+                className="mt-16 border-t border-stroke pt-10"
+                aria-labelledby="related-heading"
+              >
+                <h2
+                  id="related-heading"
+                  className="text-2xl font-extrabold tracking-[-0.02em] text-text-primary"
+                >
+                  Keep reading
+                </h2>
+                <div className="mt-6 grid gap-4">
+                  {relatedPosts.map((entry) => (
+                    <Link
+                      key={entry.id}
+                      to={`/blog/${entry.slug}`}
+                      data-no-intercept
+                      className="glass lift group flex items-center justify-between gap-4 rounded-tile p-5 transition-colors duration-300 hover:border-accent/40"
+                    >
+                      <div className="min-w-0">
+                        <span className="chip mb-2 inline-block px-2.5 py-1 text-[11px] uppercase tracking-[0.18em]">
+                          {entry.category || 'Notes'}
+                        </span>
+                        <h3 className="text-base font-semibold text-text-primary transition-colors duration-300 group-hover:text-accent-ink">
+                          {entry.title}
+                        </h3>
+                      </div>
+                      <ArrowUpRight
+                        className="h-4 w-4 flex-shrink-0 text-muted transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent-ink"
+                        aria-hidden="true"
+                      />
+                    </Link>
+                  ))}
+                </div>
+              </section>
+            </Reveal>
+          ) : null}
+
           <Reveal>
-            <footer className="mt-16 border-t border-stroke pt-8">
+            <footer className="mt-12 border-t border-stroke pt-8">
               <p className="text-base text-muted">
                 If this was useful and you want more like it, I&rsquo;m{' '}
                 <a
@@ -196,16 +243,32 @@ export default function BlogPost() {
                 >
                   one email away
                 </a>
+                , or you can{' '}
+                <Link
+                  to="/digital-marketer-kaithal"
+                  className="text-accent-ink underline decoration-accent/40 underline-offset-4"
+                >
+                  see what I work on in Kaithal
+                </Link>
                 .
               </p>
-              <Link
-                to="/blog"
-                data-no-intercept
-                className="pill mt-6 inline-flex items-center gap-2 px-5 py-2.5 text-sm"
-              >
-                <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-                Back to the Journal
-              </Link>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <Link
+                  to="/blog"
+                  data-no-intercept
+                  className="pill inline-flex items-center gap-2 px-5 py-2.5 text-sm"
+                >
+                  <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+                  Back to the Journal
+                </Link>
+                <Link
+                  to="/"
+                  state={{ scrollTo: 'work' }}
+                  className="pill inline-flex items-center gap-2 px-5 py-2.5 text-sm"
+                >
+                  See selected work
+                </Link>
+              </div>
             </footer>
           </Reveal>
         </article>

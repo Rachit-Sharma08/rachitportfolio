@@ -127,6 +127,9 @@ export default function DigitalMarketerKaithal() {
                 <Link to="/" state={{ scrollTo: 'work' }} className="pill nav-hit px-5 py-2.5 text-sm">
                   See selected work
                 </Link>
+                <Link to="/blog" data-no-intercept className="pill nav-hit px-5 py-2.5 text-sm">
+                  Read my marketing notes
+                </Link>
                 <a
                   href={SOCIALS.github}
                   target="_blank"

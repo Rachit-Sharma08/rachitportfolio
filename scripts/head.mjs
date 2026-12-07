@@ -11,6 +11,7 @@
 // without anything going red.
 import {
   GA_MEASUREMENT_ID,
+  GTM_CONTAINER_ID,
   OG_IMAGE,
   PAGES,
   PERSON_ID,
@@ -202,6 +203,18 @@ function analyticsTags() {
   ]
 }
 
+function gtmTags() {
+  if (!analyticsEnabled()) return []
+  return [
+    // GTM loader: async, no config call here — the container is empty until the
+    // user configures tags in GTM, so nothing fires today. Placed after
+    // analyticsTags() so the `window.dataLayer` assertion in verify still
+    // matches GA's inline first (its regex grabs the first match).
+    `<script async src="https://www.googletagmanager.com/gtm.js?id=${GTM_CONTAINER_ID}"></script>`,
+    `<script>window.dataLayer=window.dataLayer||[];</script>`,
+  ]
+}
+
 export function headFor(route, content) {
   const url = `${SITE_URL}${route}`
   let page = pageFor(route)
@@ -377,5 +390,6 @@ export function headFor(route, content) {
         `<script type="application/ld+json"${seo ? ` data-seo="${seo}"` : ''}>${safeJson(json)}</script>`,
     ),
     ...analyticsTags(),
+    ...gtmTags(),
   ].join('\n    ')
 }

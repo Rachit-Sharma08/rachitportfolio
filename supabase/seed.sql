@@ -255,26 +255,42 @@ No. The wall of text isn''t the problem; it''s usually just a hook that never sh
   'How I Run Marketing Campaigns With AI',
   'how-i-run-marketing-campaigns-with-ai',
   'AI · Campaign',
-  'How one tight brief plus AI tools turned into a full campaign I actually ran.',
-  E'## Why did I treat AI like a campaign team before I had a brief?
+  'How I run end-to-end marketing campaigns with AI tools — from brief and asset QA to Google and Meta launch checks and weekly reporting.',
+  E'Most guides treat AI in marketing as a writing trick: open a chat window, ask for ten ad headlines, and ship whatever reads smoothly. Running an actual campaign from brief to live traffic shows quickly where AI speeds up execution and where the workflow breaks if nobody owns the handoffs.
 
-I did not. I reached for AI before I had a brief, and the first drafts came out generic. AI without a brief gives generic output because it has nothing specific to work from.
+## Why does an AI campaign stall after the first draft?
 
-## How do I start a campaign when AI is in the room?
+An AI campaign stalls after the first draft because raw outputs across ads, emails and landing pages do not share the same offer, constraints or landing experience. Generating volume is fast, but uncoordinated copy creates friction the moment a real visitor clicks an ad.
 
-I start with one brief. Who the campaign is for, what they already believe, what I want them to feel, and the one constraint that matters — budget, platform or deadline.
+If you start with [a tight brief-to-draft campaign sprint](/blog/one-brief-one-campaign-sprint), you get raw angles in an afternoon. Turning those raw drafts into something you can put ad budget behind still requires checking how every piece connects from click to conversion.
 
-## What do I ask the AI to draft first?
+## How do I turn one sprint into channel-ready assets?
 
-I ask for a sprint: hooks, a content calendar skeleton, ad copy in a few tones, and a list of what to track.
+I map each drafted angle to the specific slot it has to fill — search headline, Meta primary text, visual creative and landing page hero — before editing a single word. Separating channel constraints early prevents writing long narrative copy for slots that only show thirty characters.
 
-## How do I keep the copy from sounding like AI wrote it?
+For creatives, I lock down a visual system using [style references instead of generic image prompts](/blog/why-ai-image-prompts-need-style-reference) so social cards and page visuals feel like one campaign rather than disconnected experiments. For written copy, I keep the core offer and positioning lines human-authored and use AI only to test variations around them.
 
-I bring my own lines — the ones I actually believe — and let the AI generate variants around them. The thinking stays mine even when the volume does not.
+## What checks happen before the landing page and ads go live?
 
-## What did I learn from running it?
+Before spending a rupee on clicks, I audit the destination page for form friction, mobile readability, clear tracking tags and visual contrast. Even strong ad copy wastes budget if the landing form asks too many questions or breaks on a slow phone connection.
 
-That the AI does not replace strategy. It removes the blank-page tax; the strategy still comes from me.',
+My pre-launch checklist covers three areas:
+
+- **Form scope:** trimming unnecessary questions using a [field-by-field form audit](/blog/cut-the-form-fields-nobody-uses) so qualified leads do not bounce.
+- **Accessibility and contrast:** running keyboard and contrast passes from my [pre-campaign accessibility checklist](/blog/accessibility-checks-before-a-campaign-ships) so buttons and text stay readable over dark backgrounds.
+- **Message match:** verifying that the headline on the landing page directly answers the promise made in the ad.
+
+## How do I keep campaign copy from sounding automated?
+
+I keep campaign copy grounded by writing the central claim, audience objection and real proof myself, then restricting AI to structural variations and length trimming. Whenever copy needs a clear stance or accurate pricing and terms, [human judgment has to own the final draft](/blog/when-not-to-use-ai-for-marketing-copy).
+
+Reading every final line aloud before scheduling catches the polite filler phrases models tend to repeat. Cutting half the adjectives usually doubles clarity.
+
+## How do I review performance once the campaign is running?
+
+Once a campaign is live across Google Ads, Meta Ads or organic search, I track decisions through a fixed weekly summary rather than an overwhelming dashboard. Keeping metrics tied to one clear next action — whether that is pausing a weak creative or tightening keyword intent — stops reporting from turning into passive data collection.
+
+I condense the weekly review into [a one-page marketing report](/blog/one-page-marketing-report) with spend, leads, cost per lead, landing page conversion rate and one channel-specific note. If you are looking at how this workflow applies to local businesses, you can also see my [digital marketing services in Kaithal](/digital-marketer-kaithal).',
   true,
   now(),
   null

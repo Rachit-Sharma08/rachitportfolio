@@ -18,6 +18,7 @@ import {
   UPDATE_THRESHOLD_MS,
   PERSON_ID,
   GA_MEASUREMENT_ID,
+  GTM_CONTAINER_ID,
   PRODUCTION_HOST,
   analyticsEnabled,
   RESUME_MODIFIED,
@@ -1647,6 +1648,35 @@ for (const [label] of routesUnderTest) {
     true,
   )
 }
+
+// GTM: same production gating as GA, loaded from its own container ID. The
+// container is empty until the user configures tags in GTM, so nothing fires
+// today — the loader itself is the only thing that ships.
+const gtmScriptTags = (head) =>
+  head.match(/<script async src="https:\/\/www\.googletagmanager\.com\/gtm\.js\?id=[^"]+"><\/script>/g) ?? []
+for (const [label, route] of routesUnderTest) {
+  check(`no GTM tag on the ${label} head outside a production build`, gtmScriptTags(headFor(route, content)).length, 0)
+}
+check(
+  'no GTM tag on a Vercel preview build',
+  withAnalyticsEnv('preview', () => gtmScriptTags(headFor('/', content)).length),
+  0,
+)
+check('GTM is on for a production build', withAnalyticsEnv('production', () => analyticsEnabled()), true)
+for (const [label] of routesUnderTest) {
+  check(`the ${label} head carries the GTM script exactly once`, gtmScriptTags(productionHeads[label]).length, 1)
+  check(
+    `the ${label} head loads GTM from googletagmanager`,
+    /<script async src="https:\/\/www\.googletagmanager\.com\/gtm\.js\?id=GTM-[A-Z0-9]+"><\/script>/.test(
+      productionHeads[label],
+    ),
+    true,
+  )
+}
+check('every page names the same GTM container ID', [...new Set(Object.values(productionHeads).map((h) => h.match(/gtm\.js\?id=([^"]+)"/)?.[1]))], [
+  GTM_CONTAINER_ID,
+])
+check('the GTM container ID is a GTM ID', /^GTM-[A-Z0-9]+$/.test(GTM_CONTAINER_ID), true)
 // Both halves have to name the same property, or the page loads one and reports
 // to another.
 const headIds = Object.values(productionHeads).map(

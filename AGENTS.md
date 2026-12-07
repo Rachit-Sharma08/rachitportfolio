@@ -43,6 +43,8 @@
 
 ## 🧱 Current State (as of last update)
 
+- **NEW (`v70`, 07 Dec 2026) — SEO/AEO site audit fixes (code + live Supabase `blog_posts`):** fixed the duplicate body bug on `/blog/why-ai-image-prompts-need-style-reference` in Supabase (had carried `starter-lead-scoring-model-one-day` content verbatim) with an original AEO-structured article; expanded `how-i-run-marketing-campaigns-with-ai` (distinct end-to-end execution angle, `supabase/seed.sql` synced); improved short excerpts (`how-i-run-marketing-campaigns-with-ai`, `starter-lead-scoring-model-one-day`, `when-not-to-use-ai-for-marketing-copy`); added verified official external links and contextual internal cross-links across key posts; fixed homepage `Journal` `"View all"` link (`Landing.tsx` was linking to GitHub instead of `/blog`) and capped homepage `Journal.tsx` to 4 recent posts; upgraded `/blog` title (`Digital Marketing, SEO and AI Blog | Rachit Sharma`) and H1 (`Marketing, SEO & AI notes`); added automatic "Keep reading" related-posts section and `/digital-marketer-kaithal` / `/#work` links in `BlogPost.tsx` and `/blog` link in `DigitalMarketerKaithal.tsx`. Deleted old duplicate `scratch/rachit-portfolio`. Pre-existing uncommitted GTM (`GTM-TJLWGC9Q`) + `About.tsx` edits preserved. Detail: Changelog `v70`.
+
 - **NEW (`v65`, 24 Oct 2026) — My Story rebuilt to the pre-v61 card stack:** user asked to match the starting Story shown in the latest File Explorer screenshot, or recreate it with smooth effects. Latest synced phone screenshot (`21 Oct`) was identified but its cloud provider would not supply the image bytes. Git history recovered the pre-v61/v60 Story layout: portrait + short `My Story` card left, full narrative in glass-card stack right. Restored that structure with **current** CMS copy: first two paragraphs share card one, VoiceMemories paragraph is card two; phone uses a simple vertical stack. User's compact 17px opening text and `p-6` phone padding remain. Existing scrubbed text fade is retained (reduced-motion safe), with normal `Reveal` sequencing for each card. `ui-ux-pro-max` applied: mobile-first stack, 16px+ body text, no hover dependency, subtle motion only. Lint 0 errors (7 existing warnings), build pass. No push/deploy.
 
 - **NEW (`v64`, 24 Oct 2026) — My Story card restored:** user clarified that the previous edit should restore the earlier layout. Reinstated the portrait + `My Story` sidebar card and reverted the 192px portrait change to its prior 240px size. Kept the user's compact phone typography (17px lead) in the main story. Reverted the temporary verifier changes. No copy or CMS data changed.
@@ -146,6 +148,22 @@
 ---
 
 ## 📝 Changelog (History of Work)
+
+### [v70 — Site audit SEO/AEO fixes + duplicate post fix] — 07 Dec 2026
+
+- **Live Supabase `blog_posts` fixes:**
+  - Replaced duplicate Lead Scoring content on `why-ai-image-prompts-need-style-reference` with an original 5-H2 AEO article + updated excerpt.
+  - Expanded thin/overlapping `how-i-run-marketing-campaigns-with-ai` around end-to-end rollout, pre-launch QA and weekly reporting (synced to `supabase/seed.sql`), cross-linked with `one-brief-one-campaign-sprint`.
+  - Expanded short excerpts on `starter-lead-scoring-model-one-day` and `when-not-to-use-ai-for-marketing-copy`.
+  - Added contextual internal links and verified official external references (`w3.org/TR/WCAG22/`, `support.google.com/mail/answer/81126`, `support.google.com/contributionpolicy/answer/7400114`, `support.google.com/business/answer/3474122`, `developers.google.com/search/docs/fundamentals/creating-helpful-content`) to `accessibility-checks-before-a-campaign-ships`, `cleaning-inactive-email-lists`, `a-review-request-flow-that-doesnt-feel-awkward`, and `seo-isnt-dead-its-learning-to-speak-ai`.
+- **Code & UX/SEO fixes:**
+  - `src/pages/Landing.tsx`: fixed `Journal` "View all" CTA linking to GitHub -> now `<Link to="/blog">View all posts ↗</Link>` (visible across viewports).
+  - `src/components/Journal.tsx`: capped homepage `Journal` feed to latest 4 posts (`posts.slice(0, 4)`) to reduce homepage H3 bloat.
+  - `scripts/seo-config.mjs`, `src/lib/seo.ts`, `src/pages/Blog.tsx`: updated `/blog` title to `Digital Marketing, SEO and AI Blog | Rachit Sharma` and H1 to `Marketing, SEO & AI notes`.
+  - `src/pages/BlogPost.tsx`: added 3-item "Keep reading" related-posts block and footer links to `/digital-marketer-kaithal` and `/#work`.
+  - `src/pages/DigitalMarketerKaithal.tsx`: added internal link to `/blog` (`Read my marketing notes`).
+- **Workspace cleanup:** deleted old duplicate `C:\Users\fvcvv\.gemini\antigravity\scratch\rachit-portfolio` per user request while keeping all non-portfolio projects intact.
+- **Preserved:** existing uncommitted GTM (`GTM-TJLWGC9Q`) edits (`scripts/head.mjs`, `scripts/seo-config.mjs`, `scripts/verify-prerender.mjs`) and `src/components/About.tsx` edit.
 
 ### [v68 — 5th project added: YT Comment Bot] — 25 Nov 2026
 
