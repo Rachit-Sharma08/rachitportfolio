@@ -43,6 +43,8 @@
 
 ## 🧱 Current State (as of last update)
 
+- **NEW (`v71`, 07 Dec 2026) — Home basics + Kaithal expansion + `ProfessionalService` schema + 2 new posts:** completed `seo/home-basics` (`6931b29`) updating home title (`Rachit Sharma — Digital Marketer in Kaithal, Haryana`), meta description (`PAGES['/']`, `index.html`, `src/lib/seo.ts` — `HOME_DESCRIPTION` preserved untouched), `HERO_INTRO` Kaithal tagline, and `STATS` (`6+ Projects Built`, `25+ AI Tools Used`, `10+ Articles Published`); completed `seo/kaithal-and-schema` (`26ed237`, `48faf0f`) expanding `/digital-marketer-kaithal` (`828` body words, 5 new local/FAQ/Libas sections + Hindi line + updated title/meta) and adding `ProfessionalService` JSON-LD schema (`scripts/head.mjs`, `verify-prerender.mjs` updated for the new home description & `ProfessionalService` type). Also published 2 Supabase posts (`where-small-ad-budgets-get-wasted`, `simple-utm-framework-that-wont-break`) with internal & external links. Pre-existing uncommitted `src/components/About.tsx` was safely stashed (`git stash` `"pre-existing About.tsx edit"`). Detail: Changelog `v71`.
+
 - **NEW (`v70`, 07 Dec 2026) — SEO/AEO site audit fixes (code + live Supabase `blog_posts`):** fixed the duplicate body bug on `/blog/why-ai-image-prompts-need-style-reference` in Supabase (had carried `starter-lead-scoring-model-one-day` content verbatim) with an original AEO-structured article; expanded `how-i-run-marketing-campaigns-with-ai` (distinct end-to-end execution angle, `supabase/seed.sql` synced); improved short excerpts (`how-i-run-marketing-campaigns-with-ai`, `starter-lead-scoring-model-one-day`, `when-not-to-use-ai-for-marketing-copy`); added verified official external links and contextual internal cross-links across key posts; fixed homepage `Journal` `"View all"` link (`Landing.tsx` was linking to GitHub instead of `/blog`) and capped homepage `Journal.tsx` to 4 recent posts; upgraded `/blog` title (`Digital Marketing, SEO and AI Blog | Rachit Sharma`) and H1 (`Marketing, SEO & AI notes`); added automatic "Keep reading" related-posts section and `/digital-marketer-kaithal` / `/#work` links in `BlogPost.tsx` and `/blog` link in `DigitalMarketerKaithal.tsx`. Deleted old duplicate `scratch/rachit-portfolio`. Pre-existing uncommitted GTM (`GTM-TJLWGC9Q`) + `About.tsx` edits preserved. Detail: Changelog `v70`.
 
 - **NEW (`v65`, 24 Oct 2026) — My Story rebuilt to the pre-v61 card stack:** user asked to match the starting Story shown in the latest File Explorer screenshot, or recreate it with smooth effects. Latest synced phone screenshot (`21 Oct`) was identified but its cloud provider would not supply the image bytes. Git history recovered the pre-v61/v60 Story layout: portrait + short `My Story` card left, full narrative in glass-card stack right. Restored that structure with **current** CMS copy: first two paragraphs share card one, VoiceMemories paragraph is card two; phone uses a simple vertical stack. User's compact 17px opening text and `p-6` phone padding remain. Existing scrubbed text fade is retained (reduced-motion safe), with normal `Reveal` sequencing for each card. `ui-ux-pro-max` applied: mobile-first stack, 16px+ body text, no hover dependency, subtle motion only. Lint 0 errors (7 existing warnings), build pass. No push/deploy.
@@ -148,6 +150,19 @@
 ---
 
 ## 📝 Changelog (History of Work)
+
+### [v71 — Home basics, Kaithal expansion, ProfessionalService schema + 2 new blog posts] — 07 Dec 2026
+
+- **`seo/home-basics` (`6931b29`):**
+  - Updated home `<title>` (`Rachit Sharma — Digital Marketer in Kaithal, Haryana`) and meta/OG/Twitter description (`PAGES['/']` in `scripts/seo-config.mjs`, `index.html`, `src/lib/seo.ts`); kept `HOME_DESCRIPTION` untouched so `DEFINITION` / `llms.txt` / `About.tsx` stay consistent.
+  - Updated `HERO_INTRO` tagline under H1 in `src/data.ts` (H1 markup untouched) and `STATS` (`6+ Projects Built`, `25+ AI Tools Used`, `10+ Articles Published`).
+- **`seo/kaithal-and-schema` (`26ed237`, `48faf0f`):**
+  - Updated `/digital-marketer-kaithal` title (`Digital Marketer in Kaithal, Haryana | Rachit Sharma`) and meta description in `scripts/seo-config.mjs` and `src/lib/seo.ts`.
+  - Expanded `src/pages/DigitalMarketerKaithal.tsx` (`361` → `828` body words) with 4 new mid-page sections (including Hindi summary line & Libas Ladies Tailors live link) and 6-item local FAQ section; skipped A4 hardcoded blog links since local DB-less `dist/` only pre-renders `/blog/index.html`.
+  - Added `ProfessionalService` JSON-LD schema for `/digital-marketer-kaithal` in `scripts/head.mjs` (`areaServed`: Kaithal + Haryana, `founder`: `@id` Person, `sameAs` profiles); kept `personSchema` `sameAs` unchanged and avoided `FAQPage`.
+  - Updated `scripts/verify-prerender.mjs` assertions (`L306`, `L327`, `L745`) so `npm run verify` passes cleanly.
+- **2 new blog posts published in Supabase:** enriched with internal links + verified Campaign URL Builder link and published `where-small-ad-budgets-get-wasted` and `simple-utm-framework-that-wont-break`.
+- **Pre-existing `About.tsx`:** stashed cleanly via `git stash push -m "pre-existing About.tsx edit"` prior to branching.
 
 ### [v70 — Site audit SEO/AEO fixes + duplicate post fix] — 07 Dec 2026
 
