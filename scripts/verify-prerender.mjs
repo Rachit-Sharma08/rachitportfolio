@@ -322,9 +322,9 @@ check('home emits Person + WebSite + ProfilePage', types(homeHead), ['Person', '
 check('resume emits Person + BreadcrumbList + ProfilePage', types(resumeHead), ['Person', 'BreadcrumbList', 'ProfilePage'])
 check('blog index emits Person + BreadcrumbList', types(blogHead), ['Person', 'BreadcrumbList'])
 check(
-  'the Kaithal page emits Person + BreadcrumbList + WebPage',
+  'the Kaithal page emits Person + BreadcrumbList + WebPage + ProfessionalService',
   types(localHead),
-  ['Person', 'BreadcrumbList', 'WebPage'],
+  ['Person', 'BreadcrumbList', 'WebPage', 'ProfessionalService'],
 )
 check('post emits Person + Article', types(postHead), ['Person', 'Article'])
 check(

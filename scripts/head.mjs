@@ -19,6 +19,7 @@ import {
   RESUME_MODIFIED,
   SITE_NAME,
   SITE_URL,
+  SOCIALS,
   analyticsEnabled,
   isMeaningfullyUpdated,
   personSchema,
@@ -343,6 +344,23 @@ export function headFor(route, content) {
         about: { '@id': PERSON_ID },
         isPartOf: { '@id': `${SITE_URL}/#website` },
         spatialCoverage: { '@type': 'Place', name: 'Kaithal, Haryana, India' },
+      },
+    })
+    schemas.push({
+      json: {
+        '@context': 'https://schema.org',
+        '@type': 'ProfessionalService',
+        name: 'Rachit Sharma — Digital Marketer',
+        url,
+        description: page.description,
+        image: socialImage,
+        serviceType: ['Google Ads', 'Meta Ads', 'SEO', 'Web development'],
+        areaServed: [
+          { '@type': 'City', name: 'Kaithal' },
+          { '@type': 'AdministrativeArea', name: 'Haryana' },
+        ],
+        founder: { '@id': PERSON_ID },
+        sameAs: [SOCIALS.linkedin, SOCIALS.github, SOCIALS.instagram],
       },
     })
   }
